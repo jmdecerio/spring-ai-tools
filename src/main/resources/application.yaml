@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: spring-ai-tools
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
