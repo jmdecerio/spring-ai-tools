@@ -12,7 +12,7 @@ public class ConfigAI {
     public ChatClient getChatCLient(ChatClient.Builder chatClientBuilder,
                          TimeTools timeTools) {
         return chatClientBuilder
-                .defaultTools(timeTools)
+                //.defaultTools(timeTools)
                 .build();
     }
 
