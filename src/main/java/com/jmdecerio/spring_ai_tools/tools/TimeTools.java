@@ -1,22 +1,22 @@
 package com.jmdecerio.spring_ai_tools.tools;
 
+import com.jmdecerio.spring_ai_tools.model.CityTimeRequest;
+import com.jmdecerio.spring_ai_tools.model.CityTimeResponse;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.util.function.Function;
 
 @Slf4j
 @Component
-public class TimeTools {
+public class TimeTools implements Function<CityTimeRequest, CityTimeResponse> {
 
-    @Tool(name = "getCurrentTime",
-            description = "Get the current time in the specified time zone.")
-    public String getCurrentTime(String timeZone) {
-        log.info("Getting the current time in {}", timeZone);
-        var now = LocalDateTime.now(ZoneId.of(timeZone));
-        return now.toString();
+    @Override
+    public CityTimeResponse apply(CityTimeRequest cityZoneId) {
+        log.info("Getting the current time in {}", cityZoneId.cityZoneId());
+        var now = LocalDateTime.now(ZoneId.of(cityZoneId.cityZoneId()));
+        return new CityTimeResponse(now.toString());
     }
-
 }

@@ -9,10 +9,9 @@ import org.springframework.stereotype.Component;
 public class ConfigAI {
 
     @Bean
-    public ChatClient getChatCLient(ChatClient.Builder chatClientBuilder,
-                         TimeTools timeTools) {
+    public ChatClient getChatCLient(ChatClient.Builder chatClientBuilder) {
         return chatClientBuilder
-                .defaultTools(timeTools)
+                //.defaultToolNames("timeTools")
                 .build();
     }
 
